@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Admin</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body>
+    <main class="admin-app">
+      <section class="login-screen" id="loginScreen">
+        <div class="login-card">
+          <div class="brand-mark">JP</div>
+          <h1>Admin panel</h1>
+          <p>Portfolio ma'lumotlarini boshqarish uchun kiring.</p>
+          <form id="loginForm" class="login-form">
+            <label>
+              User
+              <input type="text" id="username" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input type="password" id="password" autocomplete="current-password" required />
+            </label>
+            <button type="submit">Kirish</button>
+            <span class="form-message" id="loginMessage"></span>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <span>JP</span>
+            <div>
+              <strong>Portfolio Admin</strong>
+              <small>CRUD panel</small>
+            </div>
+          </div>
+          <nav class="admin-tabs" aria-label="Admin bo'limlari">
+            <button class="tab-btn active" data-tab="about">About</button>
+            <button class="tab-btn" data-tab="skills">Skillar</button>
+            <button class="tab-btn" data-tab="projects">Loyihalar</button>
+            <button class="tab-btn" data-tab="settings">Resume</button>
+          </nav>
+          <div class="sidebar-actions">
+            <a href="../index.html">Portfolio</a>
+            <button type="button" id="logoutBtn">Chiqish</button>
+          </div>
+        </aside>
+
+        <section class="admin-content">
+          <header class="admin-header">
+            <div>
+              <span class="eyebrow">Jafar Portfolio</span>
+              <h2 id="panelTitle">About</h2>
+            </div>
+            <button type="button" id="resetBtn">Defaultga qaytarish</button>
+          </header>
+
+          <div class="panel active" id="aboutPanel">
+            <form class="editor-card" id="aboutForm">
+              <h3>About ma'lumotlari</h3>
+              <label>
+                About matnlari
+                <textarea id="aboutParagraphs" rows="7"></textarea>
+                <small>Har bir yangi qator alohida paragraf bo'ladi.</small>
+              </label>
+              <div class="stats-editor" id="statsEditor"></div>
+              <button type="submit">Aboutni saqlash</button>
+            </form>
+          </div>
+
+          <div class="panel" id="skillsPanel">
+            <form class="editor-card grid-form" id="skillForm">
+              <input type="hidden" id="skillIndex" />
+              <h3>Skill qo'shish / tahrirlash</h3>
+              <label>Skill nomi <input type="text" id="skillTitle" required /></label>
+              <label>Daraja matni <input type="text" id="skillLevel" required /></label>
+              <label>Foiz <input type="number" id="skillPercent" min="0" max="100" required /></label>
+              <label>Icon pathlari <input type="text" id="skillIcons" placeholder="./images/icons/reactjs.png, ./images/icons/redux.png" /></label>
+              <div class="form-actions">
+                <button type="submit">Saqlash</button>
+                <button type="button" class="ghost" id="cancelSkillBtn">Bekor qilish</button>
+              </div>
+            </form>
+            <div class="list-grid" id="skillsList"></div>
+          </div>
+
+          <div class="panel" id="projectsPanel">
+            <form class="editor-card grid-form" id="projectForm">
+              <input type="hidden" id="projectIndex" />
+              <h3>Loyiha qo'shish / tahrirlash</h3>
+              <label>Loyiha nomi <input type="text" id="projectTitle" required /></label>
+              <label>Kategoriya <input type="text" id="projectCategory" required /></label>
+              <label>Rasm pathi <input type="text" id="projectImage" required /></label>
+              <label>Live link <input type="url" id="projectLive" required /></label>
+              <label>GitHub link <input type="text" id="projectGithub" /></label>
+              <label>Texnologiyalar <input type="text" id="projectTech" placeholder="React, Redux, SCSS" /></label>
+              <label class="full">Tavsif <textarea id="projectDescription" rows="4" required></textarea></label>
+              <div class="form-actions">
+                <button type="submit">Saqlash</button>
+                <button type="button" class="ghost" id="cancelProjectBtn">Bekor qilish</button>
+              </div>
+            </form>
+            <div class="list-grid projects-admin-list" id="projectsList"></div>
+          </div>
+
+          <div class="panel" id="settingsPanel">
+            <form class="editor-card" id="settingsForm">
+              <h3>Resume</h3>
+              <label>
+                Resume PDF pathi
+                <input type="text" id="resumePath" placeholder="./images/JafarJabborovResume.pdf" required />
+              </label>
+              <label>
+                Skills intro matni
+                <textarea id="skillsIntro" rows="3" required></textarea>
+              </label>
+              <button type="submit">Sozlamalarni saqlash</button>
+            </form>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="../js/portfolio-data.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>
